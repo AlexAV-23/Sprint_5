@@ -44,8 +44,11 @@ def registered_user(mail_generation):
             "submitPassword": password,
         })
 
-    assert response.status_code == 201, \
-        f"Precondition: пользователь не создан, код {response.status_code}, ответ: {response.text}"
+    if response.status_code != 201:
+        raise RuntimeError(
+            f"Precondition failed: пользователь не создан, \
+            код {response.status_code}, ответ: {response.text}"
+        )
 
     return email
 
