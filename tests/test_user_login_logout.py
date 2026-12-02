@@ -1,4 +1,5 @@
-from constants import TEST_PASSWORD,TIMEOUT
+from constants import TEST_PASSWORD,TIMEOUT, EXPECTED_USER_NAME,\
+    EXPECTED_LOGIN_AND_REGISTRATION_BUTTON_TEXT
 from locators import Locators
 from helpers import open_login_form, login
 from selenium.webdriver.support.wait import WebDriverWait
@@ -16,7 +17,7 @@ class TestUsersLoginLogout:
         user_name = driver.find_element(*Locators.PROFILE_TEXT_NAME).text
         assert driver.find_element(*Locators.AVATAR_PLACEHOLDER).is_displayed(), \
             "Не отображается блок аватара (заглушка)"
-        assert user_name.strip() == 'User.', f"Ожидалось имя 'User.', получено: '{user_name}'"
+        assert user_name.strip() == EXPECTED_USER_NAME, f"Ожидалось имя '{EXPECTED_USER_NAME}', получено: '{user_name}'"
 
 
     def test_user_logout_success(self, driver, registered_user):
@@ -32,4 +33,4 @@ class TestUsersLoginLogout:
             "После выхода аватар по-прежнему отображается"
         assert len(driver.find_elements(*Locators.PROFILE_TEXT_NAME)) == 0, \
             "После выхода имя User по-прежнему отображается"
-        assert login_and_registration_button.text == 'Вход и регистрация'
+        assert login_and_registration_button.text == EXPECTED_LOGIN_AND_REGISTRATION_BUTTON_TEXT
