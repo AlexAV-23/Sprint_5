@@ -1,9 +1,9 @@
-import uuid
 import pytest
 import requests
 from pathlib import Path
 from selenium import webdriver
 from constants import TEST_PASSWORD, BASE_URL
+from helpers import mail_generation
 
 
 @pytest.fixture
@@ -20,20 +20,8 @@ def driver():
 
 
 @pytest.fixture
-def mail_generation():
-    # генерация рандомной почты
-    return f"uid_{uuid.uuid4().hex[:10]}@yandex.ru"
-
-
-@pytest.fixture
-def wrong_mail_generation():
-    # генерация неправильной рандомной почты
-    return f"uid_{uuid.uuid4().hex[:10]}@yandex"
-
-
-@pytest.fixture
-def registered_user(mail_generation):
-    email = mail_generation
+def registered_user():
+    email = mail_generation()
     password = TEST_PASSWORD
 
     response = requests.post(

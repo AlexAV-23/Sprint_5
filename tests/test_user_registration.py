@@ -1,16 +1,16 @@
 import pytest
 from constants import TEST_PASSWORD, TIMEOUT, EXPECTED_RED
 from locators import Locators
-from helpers import open_registration_form, register
+from helpers import open_registration_form, register, mail_generation, wrong_mail_generation
 from selenium.webdriver.support.wait import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
 
 class TestUserRegistration:
 
-    def test_user_registration_success(self, driver, mail_generation):
+    def test_user_registration_success(self, driver):
         open_registration_form(driver)
-        register(driver, mail_generation, TEST_PASSWORD)
+        register(driver, mail_generation(), TEST_PASSWORD)
 
         WebDriverWait(driver, TIMEOUT).until(
             EC.visibility_of_element_located(Locators.EXIT_BUTTON))
@@ -27,9 +27,9 @@ class TestUserRegistration:
         ("Пароль", Locators.PASSWORD_ERROR_WRAPPER_INPUT),
         ("Повторить пароль", Locators.SUBMITPASSWORD_ERROR_WRAPPER_INPUT),
     ])
-    def test_user_registration_with_incorrect_email_shows_error(self, driver, wrong_mail_generation, field_name, wrapper_locator):
+    def test_user_registration_with_incorrect_email_shows_error(self, driver, field_name, wrapper_locator):
         open_registration_form(driver)
-        register(driver, wrong_mail_generation, TEST_PASSWORD)
+        register(driver, wrong_mail_generation(), TEST_PASSWORD)
 
         error_message = WebDriverWait(driver, TIMEOUT).until(EC.visibility_of_element_located(Locators.EMAIL_ERROR_MESSAGE))
         color = driver.find_element(*wrapper_locator).value_of_css_property("border-color")

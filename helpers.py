@@ -1,8 +1,19 @@
+import uuid
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
 from locators import Locators
 from constants import BASE_URL, TIMEOUT
+
+
+def mail_generation():
+    # Генерация рандомной почты
+    return f"uid_{uuid.uuid4().hex[:10]}@yandex.ru"
+
+
+def wrong_mail_generation():
+    # Генерация неправильной рандомной почты
+    return f"uid_{uuid.uuid4().hex[:10]}@yandex"
 
 
 def open_login_form(driver):
